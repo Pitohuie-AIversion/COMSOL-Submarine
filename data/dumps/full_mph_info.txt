@@ -1,0 +1,87 @@
+﻿======== FULL MPH INSPECTION ========
+FILE: e:\zhaoyang\2026submerge\experiments\exp1_auto\ahmed_body.zh_CN.mph
+
+=== 1. PARAMETERS ===
+L
+D
+H_body
+Sl
+Sb
+Rl
+Uin
+rho0
+
+=== 2. GEOMETRY ===
+Geometry: geom1
+  - imp2 (Import): ���� 2
+  - imp1 (Import): ���� 1
+  - rot1 (Rotate): ��ת 1
+  - sca1 (Scale): ���������� 1
+  - blk1 (Block): ������ 1
+  - dm1 (DistanceMeasurement): ������� 1
+  - dm2 (DistanceMeasurement): ������� 2
+  - blk2 (Block): ������ 2
+  - dif1 (Difference): � 1
+  - del3 (Delete): ɾ��ʵ�� 3
+  - cyl1 (Cylinder): Բ���� 1
+  - del1 (Delete): ɾ��ʵ�� 1
+  - uni1 (Union): ���� 1
+  - del2 (Delete): ɾ��ʵ�� 2
+  - wp1 (WorkPlane): ����ƽ�� 1
+  - ext1 (Extrude): ���� 1
+  - dif2 (Difference): � 2
+  - fin (Finalize): �γ�������
+  - ige1 (IgnoreEdges): ���Ա� 1
+  - rmd1 (RemoveDetails): �Ƴ�ϸ�� 1
+  - mcd1 (MeshControlDomains): ��������� 1
+  - mcf1 (MeshControlFaces): ��������� 1
+
+=== 3. MATERIALS ===
+Material: mat1 (Air)
+Material: mat2 (Water, liquid)
+
+=== 4. PHYSICS & BOUNDARY CONDITIONS ===
+Physics: spf (TurbulentFlowkeps)
+  - fp1 (FluidProperties): �������� 1
+  - init1 (init): ��ʼֵ 1
+  - wallbc1 (WallBC): �� 1
+  - grav1 (Gravity): ���� 1
+  - dcont1 (Continuity): ���������� 1
+  - wallbc2 (WallBC): �� 2
+  - sym1 (Symmetry): �Գ� 1
+  - inl1 (InletBoundary): ��� 1
+  - out1 (OutletBoundary): ���� 1
+
+=== 5. MESHES ===
+Mesh: mesh1
+  - size (MeshSizeDefault): ��С
+  - size1 (Size): ��С 1
+  - size2 (Size): ��С 2
+  - size3 (Size): ��С 3
+  - size4 (Size): ��С 4
+  - size5 (Size): ��С 5
+  - cr1 (CornerRefinement): ��ϸ�� 1
+  - ftet1 (FreeTet): �������������� 1
+  - ftet2 (FreeTet): �������������� 2
+  - bl1 (BndLayer): �߽�� 1
+  - swe1 (Sweep): ɨ�� 1
+Mesh: gmesh1
+  - imp1 (Import): ���� 1
+  - dele1 (DeleteEntities): ɾ��ʵ�� 1
+  - mrg1 (MergeEntities): �ϲ�ʵ�� 1
+  - fin (Finalize): ����
+Mesh: mesh2
+  - size (MeshSizeDefault): ��С
+  - size1 (Size): ��С 1
+  - cr1 (CornerRefinement): ��ϸ�� 1
+  - ftet1 (FreeTet): �������������� 1
+  - bl1 (BndLayer): �߽�� 1
+
+=== 6. STUDIES & SOLVERS ===
+Study: std1
+  - Step: stat (Stationary)
+
+=== 7. EVALUATIONS (RESULTS) ===
+Numerical: gev1 (EvalGlobal): ȫ�ּ��� 1
+
+=====================================

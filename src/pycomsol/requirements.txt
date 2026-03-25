@@ -1,0 +1,6 @@
+mph
+JPype1
+numpy
+scipy
+pandas
+matplotlib

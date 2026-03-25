@@ -1,0 +1,25 @@
+# Submarine Simulation Project Rules
+
+You are assisting with the **Submarine Simulation Project**. Please adhere to the following unified guidelines:
+
+## 1. Environment & Setup
+- **Python Environment:** Always assume the global Python environment for this project is the Anaconda base environment located at `F:\ProgramData\anaconda3\python.exe`. Do not create new virtual environments unless explicitly instructed.
+- **Dependencies:** The project relies heavily on the `mph` library to interface with COMSOL Multiphysics in Python.
+
+## 2. Directory Structure Conventions
+- **`skills/`**: Contains reusable, modular scripts and tools (e.g., `pycomsol` for COMSOL automation). Scripts here should be standalone, executable via command-line.
+- **`src_comsol/`**: Contains the source COMSOL `.mph` models or related Comsol resources.
+- **`exp1/` & `exp1_auto/`**: Directories dedicated to specific experiments or simulation runs and their automated output artifacts.
+
+## 3. Coding Standards & Best Practices
+- **Python Scripts:** 
+  - Scripts must be modular and reusable.
+  - When writing scripts meant for automation (like in `skills/`), use `argparse` to allow execution from the command line with clear input/output options.
+  - Provide proper documentation (Docstrings) detailing the parameters and expected behavior of the script.
+- **COMSOL Automation (`pycomsol`):**
+  - Always handle the COMSOL client lifecycle carefully. Guarantee disconnection (e.g., using `finally: client.disconnect()`) to free up the COMSOL license and system resources.
+  - Log execution steps (e.g., `print("Starting client...")`, `print("Remeshing and solving...")`) to ensure the simulation process is observable.
+
+## 4. Communication & Actions
+- Before making structural changes, ensure they align with the goal of creating a high-fidelity, modular, and effective submarine simulator.
+- Use explicit and descriptive naming conventions for variables, scripts, and simulation parameters.

@@ -1,0 +1,38 @@
+﻿======== MPH INSPECTION ========
+FILE: e:\zhaoyang\2026submerge\models\submarine_target_strength.zh_CN.mph
+NAME: submarine_target_strength.zh_CN
+
+--- PARAMETERS ---
+c0
+f_max
+depth
+phi
+lam0
+d_source
+p_ref
+alpha_n
+
+--- GEOMETRY ---
+['���� 1']
+
+--- MATERIALS ---
+['Water, liquid']
+
+--- PHYSICS ---
+['ѹ����ѧ���߽�Ԫ']
+
+--- MESHES ---
+['���� 1']
+
+--- STUDIES ---
+['�о� 1']
+
+--- EVALUATIONS ---
+'Model' object has no attribute 'evaluations'
+
+--- EXPORTS ---
+[]
+
+--- PLOTS ---
+['��ѹ���߽�', '100 m ���ķ��䷽��ͼ', 'z = 0 ʱ��ɢ��ѹ��', 'z = 0 ʱ��ɢ����ѹ��', '���䷽��ͼ - ɢ����ѹ��', '˫����Ŀ��ǿ��']
+================================

@@ -1,0 +1,16 @@
+name: base
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python>=3.9
+  - pip
+  - numpy
+  - scipy
+  - matplotlib
+  - jupyter
+  - pytest
+  - pydantic
+  - pyyaml
+  - pip:
+    - mph   # COMSOL interface for Python

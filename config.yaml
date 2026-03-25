@@ -1,0 +1,15 @@
+logging:
+  level: INFO
+  file_path: data/logs/run.log
+
+parameters:
+  # Geometric dimensions for Ahmed Body
+  L: 1.044 [m]
+  D: 0.389 [m]
+  H_body: 0.288 [m]
+  Sl: 0.222 [m]
+  Sb: 0.111 [m]
+  Rl: 0.1 [m]
+  # Boundary condition parameters
+  Uin: 40 [m/s]
+  rho0: 1.2 [kg/m^3]

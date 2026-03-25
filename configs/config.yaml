@@ -1,0 +1,7 @@
+logging:
+  level: INFO
+  file_path: data/logs/run.log
+
+parameters:
+  Uin: 15[m/s]
+  rho0: 1000[kg/m^3]

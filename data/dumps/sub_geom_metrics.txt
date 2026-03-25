@@ -1,0 +1,11 @@
+﻿======== SUBMARINE GEOMETRY METRICS ========
+File: e:\zhaoyang\2026submerge\models\submarine_target_strength.zh_CN.mph
+--- Topology ---
+Domains (Solid/Fluid Regions): 1
+Boundaries (Faces): 104
+Edges: 227
+Vertices: 127
+--- Dimensions (from bounds) ---
+Bounding Box [xmin, xmax, ymin, ymax, zmin, zmax]: [0.0, 62.0, -3.5, 3.5, -3.5, 7.5]
+Calculated Total Target Volume: 2266.8351027965186 m^3
+============================================

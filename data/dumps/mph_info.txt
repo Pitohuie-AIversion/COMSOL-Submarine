@@ -1,0 +1,38 @@
+﻿======== MPH INSPECTION ========
+FILE: e:\zhaoyang\2026submerge\exp1_auto\ahmed_body.zh_CN.mph
+NAME: ahmed_body.zh_CN
+
+--- PARAMETERS ---
+L
+D
+H_body
+Sl
+Sb
+Rl
+Uin
+rho0
+
+--- GEOMETRY ---
+['���� 1']
+
+--- MATERIALS ---
+['Air', 'Water, liquid']
+
+--- PHYSICS ---
+['������k-��']
+
+--- MESHES ---
+['���� 1', '�������������', '���� 2']
+
+--- STUDIES ---
+['�о� 1']
+
+--- EVALUATIONS ---
+'Model' object has no attribute 'evaluations'
+
+--- EXPORTS ---
+[]
+
+--- PLOTS ---
+['�ٶ� (spf)', 'ѹ�� (spf)', '�ڷֱ��� (spf)', '��ά����', '��ά����', '���ߣ�xz ƽ���е��ٶȣ�80\xa0mm', '���ߣ�xz ƽ���е��ٶȣ�200\xa0mm']
+================================

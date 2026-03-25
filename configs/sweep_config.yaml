@@ -1,0 +1,7 @@
+logging:
+  level: "INFO"
+  file_path: "logs/batch_sweep.log"
+
+parameters:
+  length: ["0.4 [m]", "0.5 [m]"]
+  voltage: ["5 [V]", "10 [V]"]

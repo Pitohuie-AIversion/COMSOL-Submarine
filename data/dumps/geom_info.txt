@@ -1,0 +1,27 @@
+﻿======== GEOMETRY FEATURES ========
+MODEL: e:\zhaoyang\2026submerge\experiments\exp1_auto\ahmed_body.zh_CN.mph
+
+[Geometry Node]: geom1
+  |- imp2 (Import): ���� 2
+  |- imp1 (Import): ���� 1
+  |- rot1 (Rotate): ��ת 1
+  |- sca1 (Scale): ���������� 1
+  |- blk1 (Block): ������ 1
+  |- dm1 (DistanceMeasurement): ������� 1
+  |- dm2 (DistanceMeasurement): ������� 2
+  |- blk2 (Block): ������ 2
+  |- dif1 (Difference): � 1
+  |- del3 (Delete): ɾ��ʵ�� 3
+  |- cyl1 (Cylinder): Բ���� 1
+  |- del1 (Delete): ɾ��ʵ�� 1
+  |- uni1 (Union): ���� 1
+  |- del2 (Delete): ɾ��ʵ�� 2
+  |- wp1 (WorkPlane): ����ƽ�� 1
+  |- ext1 (Extrude): ���� 1
+  |- dif2 (Difference): � 2
+  |- fin (Finalize): �γ�������
+  |- ige1 (IgnoreEdges): ���Ա� 1
+  |- rmd1 (RemoveDetails): �Ƴ�ϸ�� 1
+  |- mcd1 (MeshControlDomains): ��������� 1
+  |- mcf1 (MeshControlFaces): ��������� 1
+====================================

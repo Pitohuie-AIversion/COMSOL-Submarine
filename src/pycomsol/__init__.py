@@ -1,0 +1,1 @@
+# Python pycomsol package indicator
