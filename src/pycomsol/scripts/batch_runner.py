@@ -1,20 +1,35 @@
 import os
 import argparse
 import itertools
+from math import prod
 from pycomsol.logger import logger, setup_logger
-from pycomsol.config_parser import load_config
-from pycomsol.scripts.run_comsol import automate_simulation
+from pycomsol.config_parser import DynamicParameters, load_config
+
+
+def _axes(params_dict):
+    return [v if isinstance(v, list) else [v] for v in params_dict.values()]
+
+
+def iter_combinations(params_dict):
+    """Stream combinations in YAML key order without materializing the product."""
+    for values in itertools.product(*_axes(params_dict)):
+        yield dict(zip(params_dict, values))
+
 
 def generate_combinations(params_dict):
-    """Generate a list of task parameters from a dictionary of lists."""
-    keys = list(params_dict.keys())
-    # Ensure all values are lists
-    values_lists = [v if isinstance(v, list) else [v] for v in params_dict.values()]
-    combinations = list(itertools.product(*values_lists))
-    return [dict(zip(keys, combo)) for combo in combinations]
+    """Retain the list-returning API for callers that need random access."""
+    return list(iter_combinations(params_dict))
+
+
+def iter_configs(cfg):
+    for params in iter_combinations(cfg.parameters.model_dump()):
+        yield cfg.model_copy(update={"parameters": DynamicParameters.model_validate(params)})
+
 
 def run_batch(base_input_mph, output_dir, config_path):
     """Run a batch of COMSOL simulations based on a sweep configuration."""
+    from pycomsol.scripts.run_comsol import automate_simulation
+
     cfg = load_config(config_path)
     
     # Reconfigure logger
@@ -28,22 +43,19 @@ def run_batch(base_input_mph, output_dir, config_path):
     
     # Build sweep parameters
     base_params = cfg.parameters.model_dump()
-    sweep_tasks = generate_combinations(base_params)
+    total = prod(map(len, _axes(base_params)))
     
-    logger.info(f"Generated {len(sweep_tasks)} combinations for batch simulation.")
+    logger.info(f"Generated {total} combinations for batch simulation.")
     os.makedirs(output_dir, exist_ok=True)
     
-    for i, task_params in enumerate(sweep_tasks):
+    for i, task_cfg in enumerate(iter_configs(cfg)):
         run_name = f"run_{i+1:03d}"
         output_mph = os.path.join(output_dir, f"{run_name}.mph")
-        logger.info(f"--- Starting {run_name} / {len(sweep_tasks)} ---")
-        logger.info(f"Parameters: {task_params}")
-        
-        # Overwrite cfg's dynamic structure purely for single simulation
-        cfg.parameters = type('DynamicParams', (), {'model_dump': lambda: task_params})()
+        logger.info(f"--- Starting {run_name} / {total} ---")
+        logger.info(f"Parameters: {task_cfg.parameters.model_dump()}")
         
         try:
-            automate_simulation(base_input_mph, output_mph, cfg)
+            automate_simulation(base_input_mph, output_mph, task_cfg)
         except Exception as e:
             logger.error(f"Batch {run_name} failed: {e}")
             
