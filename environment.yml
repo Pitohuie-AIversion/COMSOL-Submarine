@@ -10,7 +10,7 @@ dependencies:
   - matplotlib
   - jupyter
   - pytest
-  - pydantic
+  - pydantic>=2
   - pyyaml
   - pip:
     - mph   # COMSOL interface for Python
